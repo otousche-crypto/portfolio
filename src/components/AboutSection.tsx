@@ -8,7 +8,6 @@ import { useLocalizedContent } from '../hooks/useLocalizedContent';
 const iconMap = { comprendre: Search, concevoir: PenTool, valider: CheckCircle } as const;
 
 const CARD_BG = '#FFF0F2';
-const CARD_BG_HOVER = '#FADADD';
 const ICON_BG = '#F5C6CD';
 const ACCENT_ROSE = '#C96478';
 const SEPARATOR = '#E8A0AC';
@@ -123,7 +122,7 @@ export default function AboutSection() {
                 key={index}
                 onClick={() => goToSlide(index)}
                 aria-label={`Aller à l'étape ${index + 1}`}
-                className="h-1.5 rounded-full transition-all"
+                className="h-1.5 transition-all"
                 style={{
                   width: activeIndex === index ? '1.5rem' : '0.375rem',
                   backgroundColor: activeIndex === index ? ACCENT_ROSE : '#E8A0AC',
@@ -144,10 +143,7 @@ export default function AboutSection() {
             return (
               <motion.div
                 key={bloc.iconKey ?? index}
-                className="flex flex-col items-start p-8 transition-colors"
-                style={{ backgroundColor: CARD_BG }}
-                onMouseEnter={e => (e.currentTarget.style.backgroundColor = CARD_BG_HOVER)}
-                onMouseLeave={e => (e.currentTarget.style.backgroundColor = CARD_BG)}
+                className="flex flex-col items-start p-8 bg-[#FFF0F2] hover:bg-[#FADADD] transition-colors"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-80px' }}

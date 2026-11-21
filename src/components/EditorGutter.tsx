@@ -51,7 +51,7 @@ export default function EditorGutter() {
             className="group flex items-center justify-center p-1"
           >
             <span
-              className={`block rounded-full transition-all ${
+              className={`block transition-all ${
                 activeId === id
                   ? 'w-2 h-2 bg-accent'
                   : 'w-1.5 h-1.5 bg-gray-300 group-hover:bg-gray-400'

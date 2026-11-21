@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { getExperienceById } from '../../content/experiences';
@@ -41,10 +41,18 @@ export default function ExperienceDetailPage() {
     return (
       <div className="min-h-screen bg-white">
         <Header />
-        <div className="flex items-center justify-center pt-32">
-          <div className="text-gray-500 text-sm uppercase tracking-wider">
+        <div className="flex flex-col items-center justify-center gap-8 min-h-[80vh] px-6 text-center">
+          <p className="font-code text-xs tracking-wider text-accent">404</p>
+          <h1 className="text-2xl md:text-4xl font-bold uppercase tracking-tight text-ink">
             {t(site.uiTexts.experienceNonTrouvee)}
-          </div>
+          </h1>
+          <Link
+            to="/#parcours"
+            className="group flex items-center gap-2 px-4 py-2 border border-gray-200 text-ink hover:border-ink hover:bg-accent-light/20 transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+            <span className="text-xs font-bold uppercase tracking-wider">{t(site.uiTexts.backButton)}</span>
+          </Link>
         </div>
       </div>
     );
@@ -104,17 +112,19 @@ export default function ExperienceDetailPage() {
     <div className="min-h-screen bg-white">
       <Header />
 
-      <button
-        onClick={() => window.location.href = '/#parcours'}
-        className="fixed left-4 md:left-8 top-20 md:top-28 flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 text-ink hover:border-ink hover:bg-accent-light/20 transition-colors duration-300 group z-50"
+      {/* Sur mobile, le bouton retour se réduit à l'icône pour ne pas masquer le texte */}
+      <Link
+        to="/#parcours"
+        aria-label={t(site.uiTexts.backButton)}
+        className="fixed left-4 md:left-8 top-20 md:top-28 flex items-center gap-2 p-2.5 md:px-4 md:py-2 bg-white border border-gray-200 text-ink hover:border-ink hover:bg-[#E9F6FF] transition-colors duration-300 group z-40"
       >
         <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-        <span className="text-xs font-bold uppercase tracking-wider">{t(site.uiTexts.backButton)}</span>
-      </button>
+        <span className="hidden md:inline text-xs font-bold uppercase tracking-wider">{t(site.uiTexts.backButton)}</span>
+      </Link>
 
       {experience.hero_image_url ? (
         <>
-          <div className="w-full h-[400px] md:h-[600px] relative">
+          <div className="w-full h-[400px] md:h-[600px] relative mt-[76px] md:mt-[105px] border-b border-gray-200">
             <img
               src={experience.hero_image_url}
               alt={experience.project_title ? t(experience.project_title) : t(experience.titre)}
@@ -135,26 +145,22 @@ export default function ExperienceDetailPage() {
                     {t(experience.project_title)}
                   </h1>
                 )}
-                <div className="space-y-2">
-                  {experience.titre && (
-                    <p className="text-sm md:text-base">
-                      <span className="text-xs uppercase tracking-wider text-gray-500 mr-2">{t(site.uiTexts.roleLabel)} :</span>
-                      <span className="text-ink">{t(experience.titre)}</span>
-                    </p>
-                  )}
-                  {experience.entreprise && (
-                    <p className="text-sm md:text-base">
-                      <span className="text-xs uppercase tracking-wider text-gray-500 mr-2">{t(site.uiTexts.produitLabel)} :</span>
-                      <span className="text-ink">{experience.entreprise}</span>
-                    </p>
-                  )}
-                  {experience.role_duration && (
-                    <p className="text-sm md:text-base">
-                      <span className="text-xs uppercase tracking-wider text-gray-500 mr-2">{t(site.uiTexts.dureeLabel)} :</span>
-                      <span className="text-ink">{t(experience.role_duration)}</span>
-                    </p>
-                  )}
-                </div>
+                <dl className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-gray-200 border border-gray-200">
+                  {[
+                    { label: site.uiTexts.roleLabel, value: experience.titre && t(experience.titre) },
+                    { label: site.uiTexts.produitLabel, value: experience.entreprise },
+                    { label: site.uiTexts.dureeLabel, value: experience.role_duration && t(experience.role_duration) },
+                  ]
+                    .filter((item) => item.value)
+                    .map((item) => (
+                      <div key={t(item.label)} className="bg-white p-4">
+                        <dt className="font-code text-[11px] uppercase tracking-wider text-gray-500 mb-1">
+                          {t(item.label)}
+                        </dt>
+                        <dd className="text-sm md:text-base text-ink">{item.value}</dd>
+                      </div>
+                    ))}
+                </dl>
               </motion.div>
             </div>
           </div>

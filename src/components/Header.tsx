@@ -3,16 +3,20 @@ import { useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { site } from '../../content/site';
 import { useLocalizedContent } from '../hooks/useLocalizedContent';
-import { useLanguage } from '../contexts/LanguageContext';
+import { useActiveSection } from '../hooks/useActiveSection';
+import LanguageSwitch from './LanguageSwitch';
 
 const getCompactThreshold = () => window.innerHeight - 80;
 
+const SECTION_IDS = ['home', ...site.navigation.map((item) => item.sectionId)];
+
 export default function Header() {
   const { t } = useLocalizedContent();
-  const { language, setLanguage } = useLanguage();
   const [isCompact, setIsCompact] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
+  const isHome = location.pathname === '/';
+  const activeId = useActiveSection(SECTION_IDS);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -25,17 +29,23 @@ export default function Header() {
   }, []);
 
   useEffect(() => {
-    if (menuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
+    if (!menuOpen) return;
+
+    document.body.style.overflow = 'hidden';
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
       document.body.style.overflow = '';
-    }
-    return () => { document.body.style.overflow = ''; };
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [menuOpen]);
 
   const handleNavigation = (sectionId: string) => {
     setMenuOpen(false);
-    if (location.pathname === '/') {
+    if (isHome) {
       const element = document.getElementById(sectionId);
       if (element) {
         element.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -48,13 +58,14 @@ export default function Header() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-gray-200">
       <div
-        className={`max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between gap-3 transition-all duration-300 ${
+        className={`relative z-50 max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between gap-3 transition-all duration-300 ${
           isCompact ? 'py-2 md:py-3' : 'py-5 md:py-8'
         }`}
       >
         <button
           onClick={() => {
-            if (location.pathname === '/') {
+            setMenuOpen(false);
+            if (isHome) {
               window.scrollTo({ top: 0, behavior: 'smooth' });
             } else {
               window.location.href = '/';
@@ -68,61 +79,81 @@ export default function Header() {
           <span>{site.nom}</span>
         </button>
 
+        {/* Navigation (md+) */}
+        <div className="hidden md:flex items-center gap-8">
+          <nav className="flex items-center gap-8">
+            {site.navigation.map((item, index) => {
+              const isActive = isHome && activeId === item.sectionId;
+
+              return (
+                <button
+                  key={item.sectionId}
+                  onClick={() => handleNavigation(item.sectionId)}
+                  aria-current={isActive ? 'true' : undefined}
+                  className={`group flex items-baseline gap-2 py-1 text-xs uppercase tracking-wider border-b-2 transition-colors ${
+                    isActive
+                      ? 'text-ink font-bold border-accent'
+                      : 'text-gray-500 font-medium border-transparent hover:text-ink hover:border-gray-200'
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`font-code text-[10px] tabular-nums transition-colors ${
+                      isActive ? 'text-accent' : 'text-gray-300 group-hover:text-gray-400'
+                    }`}
+                  >
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  {t(item.label)}
+                </button>
+              );
+            })}
+          </nav>
+          <div className="border-l border-gray-200 pl-6">
+            <LanguageSwitch />
+          </div>
+        </div>
+
         <button
-          className="flex items-center justify-center text-ink p-1"
+          className="md:hidden flex items-center justify-center text-ink p-1"
           onClick={() => setMenuOpen((v) => !v)}
-          aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+          aria-expanded={menuOpen}
+          aria-label={t(menuOpen ? site.uiTexts.closeMenuLabel : site.uiTexts.openMenuLabel)}
         >
           {menuOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
 
-      {/* Drawer */}
+      {/* Drawer (mobile) — texte noir sur l'accent, jamais de blanc */}
       <div
-        className={`fixed top-0 right-0 w-4/5 max-w-xs z-40 flex flex-col pt-24 px-8 pb-10 transition-transform duration-300 ease-in-out ${
-          menuOpen ? 'translate-x-0' : 'translate-x-full'
+        className={`md:hidden fixed top-0 right-0 w-4/5 max-w-xs z-40 flex flex-col pt-24 px-8 pb-10 bg-accent border-l border-ink transition-transform duration-300 ease-in-out ${
+          menuOpen ? 'translate-x-0' : 'translate-x-full invisible'
         }`}
-        style={{ backgroundColor: '#4CB8FF', height: '100dvh' }}
+        style={{ height: '100dvh' }}
+        aria-hidden={!menuOpen}
       >
-        <nav className="flex flex-col gap-1 flex-1">
-          {site.navigation.map((item) => (
+        <nav className="flex flex-col flex-1">
+          {site.navigation.map((item, index) => (
             <button
               key={item.sectionId}
               onClick={() => handleNavigation(item.sectionId)}
-              className="text-left text-2xl font-bold uppercase tracking-tight text-white py-3 border-b border-white/20 hover:opacity-70 transition-opacity"
+              className="flex items-baseline gap-4 text-left text-2xl font-bold uppercase tracking-tight text-ink py-4 border-b border-ink/20 active:bg-accent-light transition-colors"
             >
+              <span aria-hidden="true" className="font-code text-[11px] font-medium tabular-nums text-ink/60">
+                {String(index + 1).padStart(2, '0')}
+              </span>
               {t(item.label)}
             </button>
           ))}
         </nav>
 
-        <div className="flex items-center gap-1 text-sm uppercase tracking-wider font-medium mt-6">
-          <button
-            onClick={() => setLanguage('fr')}
-            aria-pressed={language === 'fr'}
-            className={`px-2 py-1 transition-opacity text-white ${
-              language === 'fr' ? 'font-bold border-b-2 border-white' : 'opacity-50 hover:opacity-100'
-            }`}
-          >
-            FR
-          </button>
-          <span className="text-white/30">/</span>
-          <button
-            onClick={() => setLanguage('en')}
-            aria-pressed={language === 'en'}
-            className={`px-2 py-1 transition-opacity text-white ${
-              language === 'en' ? 'font-bold border-b-2 border-white' : 'opacity-50 hover:opacity-100'
-            }`}
-          >
-            EN
-          </button>
-        </div>
+        <LanguageSwitch variant="onAccent" />
       </div>
 
       {/* Backdrop */}
       {menuOpen && (
         <div
-          className="fixed inset-0 z-30 bg-black/30"
+          className="md:hidden fixed inset-0 z-30 bg-ink/30"
           onClick={() => setMenuOpen(false)}
         />
       )}

@@ -27,5 +27,8 @@ export const site: SiteContent = {
     zoomOutLabel: { fr: 'Zoom arrière', en: 'Zoom out' },
     resetZoomLabel: { fr: 'Réinitialiser', en: 'Reset' },
     nextSectionLabel: { fr: 'Aller à la section suivante', en: 'Go to next section' },
+    openMenuLabel: { fr: 'Ouvrir le menu', en: 'Open menu' },
+    closeMenuLabel: { fr: 'Fermer le menu', en: 'Close menu' },
+    backToTopLabel: { fr: 'Haut de page', en: 'Back to top' },
   },
 };

@@ -31,6 +31,9 @@ export interface SiteContent {
     zoomOutLabel: LocalizedString;
     resetZoomLabel: LocalizedString;
     nextSectionLabel: LocalizedString;
+    openMenuLabel: LocalizedString;
+    closeMenuLabel: LocalizedString;
+    backToTopLabel: LocalizedString;
   };
 }
 
