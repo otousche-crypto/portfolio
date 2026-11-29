@@ -67,9 +67,23 @@ export const ENDED = /\[\[\s*(FIN|END)\s*\]\]\s*$/;
 // Identifiant aléatoire d'une conversation, tiré par la page : il regroupe les logs, sans rien dire du visiteur
 const cidOf = (v: unknown) => (typeof v === 'string' && /^[a-z0-9]{8,40}$/i.test(v) ? v : undefined);
 
-export function validate(body: unknown): { messages: ChatMessage[]; lang: 'fr' | 'en'; cid?: string } | string {
+// D'où vient le visiteur, noté par la page à son arrivée sur le site : un nom de domaine (sans chemin), un utm_source
+// (« utm:… »), « direct » ou « site ». Les sources connues prennent leur nom ; « site » ne dit rien, on l'oublie
+const SOURCES: [RegExp, string][] = [
+  [/(^|\.)(linkedin\.com|lnkd\.in)$|^utm:linkedin/, 'LinkedIn'], [/(^|\.)google\.[a-z.]+$|^utm:google/, 'Google'],
+  [/(^|\.)bing\.com$/, 'Bing'], [/(^|\.)duckduckgo\.com$/, 'DuckDuckGo'], [/(^|\.)(chatgpt\.com|openai\.com)$|^utm:chatgpt/, 'ChatGPT'],
+  [/(^|\.)perplexity\.ai$/, 'Perplexity'], [/(^|\.)malt\.[a-z]+$|^utm:malt/, 'Malt'], [/(^|\.)welcometothejungle\.com$|^utm:wttj/, 'Welcome to the Jungle'],
+  [/(^|\.)github\.com$/, 'GitHub'], [/(^|\.)(x\.com|t\.co|twitter\.com)$/, 'X'], [/(^|\.)(facebook\.com|instagram\.com)$/, 'Meta'],
+];
+export function source(from: unknown): string | undefined {
+  if (typeof from !== 'string' || !/^(utm:)?[a-z0-9_.-]{1,60}$/.test(from) || from === 'site') return undefined;
+  if (from === 'direct') return 'direct';
+  return SOURCES.find(([re]) => re.test(from))?.[1] ?? from.replace(/^utm:/, '');
+}
+
+export function validate(body: unknown): { messages: ChatMessage[]; lang: 'fr' | 'en'; cid?: string; from?: string } | string {
   if (!body || typeof body !== 'object') return 'invalid_body';
-  const { messages, lang, cid } = body as { messages?: unknown; lang?: unknown; cid?: unknown };
+  const { messages, lang, cid, from } = body as { messages?: unknown; lang?: unknown; cid?: unknown; from?: unknown };
   if (!Array.isArray(messages) || messages.length === 0) return 'invalid_messages';
   for (const [i, m] of messages.entries()) {
     if (!m || typeof m !== 'object') return 'invalid_messages';
@@ -87,6 +101,7 @@ export function validate(body: unknown): { messages: ChatMessage[]; lang: 'fr' |
     messages: (messages as ChatMessage[]).slice(-LIMITS.historyKept).map(({ role, content }) => ({ role, content: role === 'assistant' ? content.slice(0, LIMITS.assistantKept) : content })),
     lang: lang === 'en' ? 'en' : 'fr',
     cid: cidOf(cid),
+    from: source(from),
   };
 }
 
@@ -116,7 +131,7 @@ export async function handleChat(req: Request, deps: { client: Anthropic; store?
   // Question suggérée au démarrage : réponse toute prête, sans modèle ni décompte de quota
   const canned = cannedAnswer(input.messages.at(-1)!.content);
   if (canned) {
-    await deps.store?.log({ at: new Date().toISOString(), cid: input.cid, lang: input.lang, turn: (input.messages.length + 1) / 2, question: input.messages.at(-1)!.content, answer: canned, outcome: 'canned' })
+    await deps.store?.log({ at: new Date().toISOString(), cid: input.cid, from: input.from, lang: input.lang, turn: (input.messages.length + 1) / 2, question: input.messages.at(-1)!.content, answer: canned, outcome: 'canned' })
       .catch((e) => console.error('log error', e));
     return new Response(canned, { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } });
   }
@@ -132,9 +147,10 @@ export async function handleChat(req: Request, deps: { client: Anthropic; store?
   // Haiku redonne le contact à chaque réponse malgré le prompt : on lui rappelle qu'il l'a déjà donné.
   // Le rappel de forme vient en fin de consignes, là où il pèse le plus
   const shared = messages.some((m) => m.role === 'assistant' && m.content.includes('otousche@gmail.com'));
+  const came = input.from && input.from !== 'direct' ? input.from : '';
   const reminder = lang === 'en'
-    ? `${shared ? "\nYou already gave Olivier's contact details in this conversation: don't give them again unless the visitor asks." : ''}\nReminder: 3 bubbles and 90 words at most, no colons to introduce a list.`
-    : `${shared ? "\nTu as déjà donné le contact d'Olivier dans cette conversation : ne le redonne pas, sauf si le visiteur le demande." : ''}\nRappel : 3 bulles et 90 mots au plus, pas de deux-points pour annoncer une liste.`;
+    ? `${came ? `\nThe visitor came to the site from ${came}.` : ''}${shared ? "\nYou already gave Olivier's contact details in this conversation: don't give them again unless the visitor asks." : ''}\nReminder: 3 bubbles and 90 words at most, no colons to introduce a list.`
+    : `${came ? `\nLe visiteur est arrivé sur le site depuis ${came}.` : ''}${shared ? "\nTu as déjà donné le contact d'Olivier dans cette conversation : ne le redonne pas, sauf si le visiteur le demande." : ''}\nRappel : 3 bulles et 90 mots au plus, pas de deux-points pour annoncer une liste.`;
   const encoder = new TextEncoder();
   const stream = new ReadableStream({
     async start(controller) {
@@ -180,7 +196,7 @@ export async function handleChat(req: Request, deps: { client: Anthropic; store?
       controller.close();
       // Log anonymisé : la question, la réponse, la langue, les tokens facturés (pour le coût). Ni IP ni identifiant.
       const tokens = usage && { in: usage.input_tokens, out: usage.output_tokens, cr: usage.cache_read_input_tokens ?? 0, cw: usage.cache_creation_input_tokens ?? 0 };
-      await deps.store?.log({ at: new Date().toISOString(), cid: input.cid, lang, turn: (messages.length + 1) / 2, question: messages.at(-1)!.content, answer, outcome, tokens })
+      await deps.store?.log({ at: new Date().toISOString(), cid: input.cid, from: input.from, lang, turn: (messages.length + 1) / 2, question: messages.at(-1)!.content, answer, outcome, tokens })
         .catch((e) => console.error('log error', e));
     },
   });

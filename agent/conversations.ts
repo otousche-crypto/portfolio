@@ -2,7 +2,7 @@
 // La page conversations.html fait le même regroupement de son côté ; les deux doivent donner les mêmes clés.
 
 export type Log = {
-  at: string; cid?: string; lang: string; turn: number; question: string; answer: string; outcome: string;
+  at: string; cid?: string; from?: string; lang: string; turn: number; question: string; answer: string; outcome: string;
   tokens?: { in: number; out: number; cr: number; cw: number };
 };
 export type Chat = { key: string; msgs: Log[] };

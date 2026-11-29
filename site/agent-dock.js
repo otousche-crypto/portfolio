@@ -1,6 +1,9 @@
 // The agent's composer, docked at the bottom of every page: a click grows it into a sheet holding the agent page itself
 // (agent.html?embed in an iframe), so the conversation is exactly the one of the agent page
 (() => {
+  // Where the visitor came from, noted once per tab on the first page they land on (host only, no path), sent with
+  // each question so the agent needn't ask, and shown in the private conversations page
+  try { if (!sessionStorage.getItem('ot-from')) { const utm = new URLSearchParams(location.search).get('utm_source'); let h = ''; try { h = new URL(document.referrer).hostname.replace(/^www\./, ''); } catch (e) {} sessionStorage.setItem('ot-from', utm ? 'utm:' + utm.toLowerCase().replace(/[^a-z0-9_.-]/g, '').slice(0, 40) : h === location.hostname.replace(/^www\./, '') ? 'site' : h || 'direct'); } } catch (e) {}
   if (/\/agent(\.html)?$/.test(location.pathname)) return;
   const root = document.documentElement;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;

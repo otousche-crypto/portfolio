@@ -592,6 +592,9 @@ body { position: relative; }
       },
     };
 
+    // Where the visitor came from, noted once per tab on the first page they land on (host only, no path), sent with
+    // each question so the agent needn't ask, and shown in the private conversations page
+    try { if (!sessionStorage.getItem('ot-from')) { const utm = new URLSearchParams(location.search).get('utm_source'); let h = ''; try { h = new URL(document.referrer).hostname.replace(/^www\./, ''); } catch (e) {} sessionStorage.setItem('ot-from', utm ? 'utm:' + utm.toLowerCase().replace(/[^a-z0-9_.-]/g, '').slice(0, 40) : h === location.hostname.replace(/^www\./, '') ? 'site' : h || 'direct'); } } catch (e) {}
     let messages = [], busy = false, greeting = 'waiting', hurry = false, rush = null;
     const TYPING = '<span class="typing" aria-label="…"><i></i><i></i><i></i></span>';
     try { messages = JSON.parse(sessionStorage.getItem(KEY) || '[]'); } catch (e) {}
@@ -873,7 +876,7 @@ body { position: relative; }
         down();
       };
       try {
-        const res = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages, lang: lang(), cid }) });
+        const res = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages, lang: lang(), cid, from: (() => { try { return sessionStorage.getItem('ot-from') || ''; } catch (e) { return ''; } })() }) });
         if (!res.ok) {
           const { error } = await res.json().catch(() => ({}));
           throw new Error(res.status === 429 ? '429' : error || 'error');
