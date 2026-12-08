@@ -7,6 +7,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { POST as chat } from '../api/chat';
+import { GET as github } from '../api/github';
 
 const root = path.resolve('dist'), port = Number(process.env.PORT ?? 4318);
 const types: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.mp4': 'video/mp4', '.pdf': 'application/pdf' };
@@ -20,6 +21,11 @@ http.createServer(async (req, res) => {
     res.writeHead(out.status, Object.fromEntries(out.headers));
     if (out.body) for await (const c of out.body) res.write(c);
     return res.end();
+  }
+  if (url.pathname === '/api/github') {
+    const out = await github();
+    res.writeHead(out.status, { 'content-type': 'application/json' });
+    return res.end(await out.text());
   }
   if (url.pathname === '/api/feedback') { res.writeHead(204); return res.end(); }
   let file = path.join(root, decodeURIComponent(url.pathname));
