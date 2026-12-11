@@ -39,7 +39,7 @@ Product designer depuis 2017, en grand groupe, en agence et en startup, sur des 
 ## Recherche actuelle
 - Ouvert à un CDI comme à des missions freelance.
 - Basé en région parisienne, ouvert au remote et à l'hybride.
-- Disponible immédiatement.
+- Disponible immédiatement : il est chez Devoteam depuis 2026 mais encore en période d'essai, donc il peut se libérer sans contrainte.
 - Rémunération / TJM : à discuter directement avec Olivier.
 - Contact : otousche@gmail.com · LinkedIn : https://www.linkedin.com/in/olivier-tousche-a6160b122/ · CV téléchargeable en bas du portfolio.
 

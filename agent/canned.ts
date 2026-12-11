@@ -22,7 +22,7 @@ Et vous, ces outils font déjà partie de votre quotidien ?
 Et le public a suivi, avec 7,8 millions de cartes scannées dans plus de 15 pays. Le morceau le plus coriace, c'était le paiement, il le raconte dans [l'étude de cas](https://www.oliviertousche.com/equinox.html).
 [[Son expérience en recherche UX ? | Son approche du design ?]]`,
 
-  'est-il disponible ?': `Oui, et tout de suite ! Nous sommes ouverts à un CDI comme à du freelance, depuis la région parisienne, en remote ou en hybride.
+  'est-il disponible ?': `Oui, et tout de suite ! Olivier est chez Devoteam, mais encore en période d'essai : il peut se libérer sans contrainte. Nous sommes ouverts à un CDI comme à du freelance, depuis la région parisienne, en remote ou en hybride.
 ---
 Le plus simple, c'est d'écrire à Olivier à otousche@gmail.com ou sur [LinkedIn](https://www.linkedin.com/in/olivier-tousche-a6160b122/).
 [[Ses projets de product builder ? | Sa vision produit ?]]`,
@@ -81,7 +81,7 @@ How about you, are these tools already part of your day-to-day?
 And players followed, with 7.8 million cards scanned in 15+ countries. The toughest part was payments, he tells that story in [the case study](https://www.oliviertousche.com/equinox.html).
 [[His UX research experience? | His design approach?]]`,
 
-  'is he available?': `Yes, right away! We're open to a permanent role as well as freelance work, from the Paris region, remote or hybrid.
+  'is he available?': `Yes, right away! Olivier is at Devoteam, but still in his trial period, so he can move on with no strings attached. We're open to a permanent role as well as freelance work, from the Paris region, remote or hybrid.
 ---
 The easiest way is to drop Olivier a line at otousche@gmail.com or on [LinkedIn](https://www.linkedin.com/in/olivier-tousche-a6160b122/).
 [[His product builder projects? | His product vision?]]`,
