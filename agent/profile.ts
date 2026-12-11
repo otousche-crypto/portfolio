@@ -4,13 +4,13 @@
 // un visiteur obstiné finira toujours par faire réciter ce texte.
 
 export const profile = `
-# Olivier Tousche — Senior Product Designer & Product Builder
+# Olivier Tousche — AI Product Designer & Product Builder
 
 ## En une phrase
 Product designer depuis 2017, en grand groupe, en agence et en startup, sur des SaaS B2B et B2C et des écosystèmes phygitaux. Expertise en architecture de l'information, UX research et design system ; il pilote la conception de bout en bout, du cadrage stratégique à la livraison technique, y compris sur des enjeux réglementaires et internationaux. Il articule stratégie, recherche et design pour transformer des irritants en produits clairs. Depuis 2025, il construit aussi ses propres produits avec des outils d'IA (Claude Code, Cursor) : moins de transferts entre design et code, des produits en production plus vite.
 
 ## Références et contextes
-- Côté annonceur (en interne, chez Equinox et Oodrive) comme en agence (We Digital Garden).
+- Côté annonceur (en interne, chez Equinox et Oodrive), en agence (We Digital Garden) comme en conseil (Devoteam).
 - En agence, pour des clients comme Sodexo, TotalEnergies, BNP Paribas ou Allianz. Les missions Sodexo, TotalEnergies et Allianz sont détaillées dans « Expériences » ; pour BNP Paribas, le profil ne dit rien de plus : Olivier pourra en parler en échange direct.
 - Contextes : environnements Agile (Scrum), en B2B comme en B2C, en grand groupe, en agence et en startup.
 
@@ -21,7 +21,7 @@ Product designer depuis 2017, en grand groupe, en agence et en startup, sur des 
 - Ce qu'il aime dans le design : repérer les irritants, les pain points, et y apporter des solutions originales et singulières.
 
 ## Ce que montre le portfolio
-Études de cas en ligne : Altered (Equinox), Go MoonBound et Sklip. Section Laboratoire : Stampit, Décadi et cet agent. Toutes les autres expériences et projets de ce profil (Oodrive, We Digital Garden avec Sodexo, Allianz, TotalEnergies et Domido, Logitech FuturLab, NoveliA, l'outil de proto-personae) viennent du CV d'Olivier ou de ses explorations et n'ont pas de page sur le portfolio : on peut en parler avec ce qui est écrit ici, et Olivier peut en dire plus en échange direct.
+Études de cas en ligne : Altered (Equinox), Go MoonBound et Sklip. Section Laboratoire : Stampit, Décadi et cet agent. Toutes les autres expériences et projets de ce profil (Devoteam avec Improve et Ariane, Oodrive, We Digital Garden avec Sodexo, Allianz, TotalEnergies et Domido, Logitech FutureLab, NoveliA, l'outil de proto-personae) viennent du CV d'Olivier ou de ses explorations et n'ont pas de page sur le portfolio : on peut en parler avec ce qui est écrit ici, et Olivier peut en dire plus en échange direct.
 
 ## Liens
 - Étude de cas Altered : https://www.oliviertousche.com/equinox.html
@@ -57,11 +57,18 @@ Ce qui change le plus, selon Olivier, c'est la posture : on passe d'un métier d
 ## Compétences et outils
 - Product & stratégie : discovery, vision produit, roadmapping, priorisation, stakeholder management.
 - UX : UX research, tests utilisateurs, ateliers, wireframing, prototypage, design system.
-- Tech & delivery : plateformes SaaS, specs techniques, collaboration product/tech, vibe coding (Claude Code, Cursor, Lovable, Bolt), orchestration d'agents IA, framework BMAD, déploiement Vercel.
-- Outils : Figma, FigJam, Miro, Notion, Jira, Cursor, Claude, Lovable, Bolt.
+- Tech & delivery : plateformes SaaS, specs techniques, collaboration product/tech.
+- Product building & IA : Claude, LLMs, orchestration agentique, framework BMAD, vibe coding (Claude Code, Cursor, Lovable, Bolt), déploiement Vercel.
+- Outils : Figma, FigJam, Miro, Notion, Jira, Claude Code, Cursor, Lovable, Bolt, Vercel.
 - Langues : français (natif), anglais (professionnel).
 
 ## Expériences
+
+### Devoteam (Devoteam Creative Technology) · AI Augmented Product Designer · 2026 – aujourd'hui · Paris
+Consultant. Product builder sur Improve, un outil de matching Consultants / Missions (staffing) : il a repris un POC existant, défini la vision produit et prototypé en autonomie avec l'IA (Claude, Cursor) pour favoriser l'adoption.
+- Cartographie du traitement des CV, du CV non homogène jusqu'au matching, et identification des pain points avec l'équipe technique.
+- Conception et prototypage d'Ariane, un assistant conversationnel de staffing (LLM) branché sur le moteur de matching existant.
+- Vision produit portée auprès des business managers ; proposition d'un A/B test pour valider la nouvelle expérience.
 
 ### Equinox — projet Altered · Senior Product Designer · 2022–2025 · Paris
 Altered est un jeu de cartes à collectionner pensé comme un écosystème phygital : chaque carte physique a son double numérique (collection, marketplace, wallet). Après une campagne Kickstarter record (14 997 contributeurs, 6,2 M€), l'équipe devait livrer vite pour une communauté internationale exigeante. Olivier a piloté la conception de l'ensemble des services digitaux B2B et B2C.
@@ -86,7 +93,7 @@ Projets digitaux pour PME et grands comptes : ateliers de co-création, intervie
 - TotalEnergies : solution intégrée à Microsoft Teams pour optimiser les réunions.
 - Domido : plateforme mobile pour le secteur ambulancier.
 
-### Logitech FuturLab · UX Designer (stage) · 2017–2018 · Lausanne
+### Logitech FutureLab · UX Designer (stage) · 2017–2018 · Lausanne
 Recherche prospective au sein du laboratoire d'innovation : hearables, écouteurs connectés, assistants vocaux, tendances des réseaux sociaux.
 Sa première expérience pro, qu'il a beaucoup aimée : un travail en équipe sur des sujets de recherche. Il a notamment défini l'expérience autour des « hearables » (écouteurs connectés type AirPods), au moment où ces produits arrivaient sur le marché. Pour cela, il a imaginé et prototypé des expériences audio immersives, partagées avec les équipes qui travaillaient sur ces produits. L'objectif : structurer et partager une vision innovante autour de ces appareils.
 
@@ -105,7 +112,7 @@ Projet en bêta fermée (l'étude de cas est protégée par un code d'accès : n
 ### Proto-personae et visites simulées · 2026 · en cours de test
 Un outil d'IA qui n'apparaît pas sur le portfolio. Il crée des proto-personae et les nourrit, par RAG, de données réelles récupérées sur Reddit, Facebook, les stores d'applications… puis leur fait simuler des visites sur un site. Ça ne remplacera jamais de vrais tests utilisateurs, mais ça permet d'identifier certains problèmes avant de soumettre un produit à de vrais utilisateurs. Solution toujours en cours de test.
 
-### Stampit · 2026
+### Stampit · 2026 · Product Designer & Builder
 Outil web qui génère un badge « Made by » et le prompt pour l'intégrer, pour signer tout ce qu'on livre.
 
 ### Décadi · 2026
@@ -130,7 +137,7 @@ Olivier l'a conçu entièrement, from scratch, en imaginant les interactions pos
 
 ## Formation et certifications
 - Strate École de Design, Paris — diplômé, a étudié le design d'interaction (spécialisation Interaction Design), 2012–2017.
-- AHO (Oslo National Academy of the Arts) — échange Erasmus, Tangible Interaction Design, 2015.
+- AHO (Oslo School of Architecture and Design) — échange Erasmus, Tangible Interaction Design, 2015.
 - Airmakers : Certified No Code App Builder (vibe coding / no code avec Lovable, Bolt, Claude), 2025, mention Très Bien.
-- Certification Anthropic : AI Fluency, Framework & Foundations.
+- Anthropic : AI Fluency: Framework & Foundations, 2026.
 `.trim();
