@@ -1,0 +1,44 @@
+<!doctype html>
+<html class="h-full antialiased" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Sklip · Library</title>
+<meta name="robots" content="noindex">
+<!-- sklip.studio's Library page, rebuilt from its own markup and stylesheet (sklip-app.css), then played by a script -->
+<link rel="stylesheet" href="sklip-app.css">
+<style>
+  html, body { overflow: hidden; }
+  .demo-cursor { position: absolute; left: 0; top: 0; z-index: 100; pointer-events: none; margin: -4px 0 0 -5px; filter: drop-shadow(0 2px 4px rgba(0,0,0,.45)); }
+  .demo-cursor svg { display: block; transition: transform 90ms ease-out; }
+  .demo-cursor.down svg { transform: scale(.86); }
+  .demo-pressed { transform: scale(.92); transition: transform 90ms ease-out !important; }
+  .lib-row.demo-hover { background: var(--rd-row); }
+  .lib-row.demo-hover .ring-rd-card { --tw-ring-color: var(--rd-row); }
+  .play-btn.demo-hover { border-color: var(--rd-text-2); }
+  .star-btn.demo-hover, .arrow.demo-hover { background: var(--rd-card-2); color: var(--rd-text); }
+  .star-btn { transition: color .15s, background-color .15s, transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+</style>
+</head>
+<body class="relative isolate min-h-full flex flex-col">
+<nav class="fixed top-0 inset-x-0 z-50 pointer-events-none font-outfit transition-[padding] duration-300 px-0 pt-0"><div class="pointer-events-auto mx-auto flex items-center justify-between gap-4 bg-rd-bg/70 backdrop-blur-md transition-all duration-300 select-none h-14 max-w-full px-4 md:px-6 rounded-none"><a class="flex items-center gap-2.5"><span class="rounded-full bg-rd-pink inline-flex items-center justify-center shrink-0 transition-all duration-200 w-6 h-6"><span class="rounded-full bg-rd-bg block w-2 h-2"></span></span><span class="font-semibold tracking-[-0.3px] text-rd-text transition-all duration-200 text-[21px]">Sklip</span></a><div class="relative"><span class="w-[34px] h-[34px] rounded-full flex items-center justify-center text-[13px] font-semibold text-white shrink-0 bg-rd-violet font-outfit">OT</span></div></div></nav>
+<nav aria-label="Sklip" class="app-rail hidden md:flex fixed top-14 bottom-0 left-0 z-40 w-[var(--app-rail-w)] flex-col items-center gap-1 py-3 bg-rd-bg border-r border-rd-line">
+  <a class="group flex flex-col items-center gap-1 w-full py-1.5 font-outfit text-[10px] font-semibold transition-colors text-rd-text-3"><span class="relative w-11 h-9 rounded-xl flex items-center justify-center"><span class="relative flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="2.5"></circle><path d="M12 3v4"></path></svg></span></span><span class="max-w-full truncate px-1">Composer</span></a>
+  <a class="group flex flex-col items-center gap-1 w-full py-1.5 font-outfit text-[10px] font-semibold transition-colors text-rd-text"><span class="relative w-11 h-9 rounded-xl flex items-center justify-center transition-colors text-rd-pink"><span class="absolute inset-0 rounded-xl bg-rd-card-2"></span><span class="relative flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4"></path></svg></span></span><span class="max-w-full truncate px-1">Library</span></a>
+  <a class="group flex flex-col items-center gap-1 w-full py-1.5 font-outfit text-[10px] font-semibold transition-colors text-rd-text-3"><span class="relative w-11 h-9 rounded-xl flex items-center justify-center"><span class="relative flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"></path><path d="M7.5 15h9"></path></svg></span></span><span class="max-w-full truncate px-1">Beta</span></a>
+  <div class="flex-1"></div>
+  <a class="group flex flex-col items-center gap-1 w-full py-1.5 font-outfit text-[10px] font-semibold transition-colors text-rd-text-3"><span class="relative w-11 h-9 rounded-xl flex items-center justify-center"><span class="relative flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"></path></svg></span></span><span class="max-w-full truncate px-1">Settings</span></a>
+</nav>
+<div aria-hidden="true" class="absolute inset-x-0 top-0 h-[1000px] overflow-hidden pointer-events-none -z-10"><div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[1500px] h-[1100px]" style="background:repeating-radial-gradient(circle at 50% 50%, transparent 0 33px, rgba(255,255,255,.045) 33px 34px);-webkit-mask-image:radial-gradient(circle at 50% 50%, #000 0%, #000 42%, transparent 70%), linear-gradient(to bottom, #000 0%, #000 46%, transparent 72%);-webkit-mask-composite:source-in;mask-image:radial-gradient(circle at 50% 50%, #000 0%, #000 42%, transparent 70%), linear-gradient(to bottom, #000 0%, #000 46%, transparent 72%);mask-composite:intersect"></div></div>
+
+<div class="flex flex-col flex-1 font-outfit"><main class="flex-1 px-4 sm:px-6 pt-24 pb-10 max-w-6xl mx-auto w-full">
+  <header class="flex flex-wrap items-end justify-between gap-4 mb-8"><div class="min-w-0"><h1 class="text-3xl font-bold tracking-[-0.5px] text-rd-text">Library</h1><p class="mt-1.5 text-sm text-rd-text-3 max-w-xl">Every Sklip sample. Listen to them and star your favorites: you'll find them in the composer.</p></div><span class="shrink-0 px-4 py-2 rounded-full bg-rd-pink text-white text-sm font-semibold">Open the composer</span></header>
+  <div class="flex items-center gap-2 mb-3"><div class="flex-1 min-w-0 flex items-center gap-2.5 bg-rd-card rounded-full px-4 py-2.5"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="var(--rd-label)" stroke-width="1.6" class="shrink-0"><circle cx="6" cy="6" r="4.5"></circle><line x1="9.5" y1="9.5" x2="13" y2="13"></line></svg><input type="text" placeholder="Search samples…" class="w-full bg-transparent text-base text-rd-text placeholder:text-rd-label focus:outline-none" tabindex="-1" readonly></div><span class="shrink-0 flex items-center gap-2 h-11 px-4 rounded-full text-sm font-semibold bg-rd-card text-rd-text-2"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 4h12M4.5 8h7M7 12h2"></path></svg><span class="hidden sm:inline">Filters</span></span></div>
+  <div class="rd-carousel flex gap-1.5 overflow-x-auto -mx-4 px-4 scroll-px-4 sm:-mx-6 sm:px-6 sm:scroll-px-6 mb-6" id="chips"></div>
+  <div class="flex flex-col gap-8" id="sections"></div>
+</main></div>
+
+<script src="demo.js"></script>
+<script src="library.js"></script>
+</body>
+</html>
